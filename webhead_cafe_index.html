@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10131b">
+<title>WEBHEAD — Street Café</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700;800&display=swap');
+:root{--red:#f04438;--blue:#2478d4;--ink:#10131b;--paper:#f4eee5;--muted:#aeb3bf}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ink);color:var(--paper);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:linear-gradient(30deg,transparent 48%,#8fa2bc 49%,transparent 50%),linear-gradient(150deg,transparent 48%,#8fa2bc 49%,transparent 50%);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 80%);z-index:-1}
+nav{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 7%;border-bottom:1px solid #ffffff20;position:relative;z-index:2;background:#10131bdc;backdrop-filter:blur(12px)}
+.logo{font:30px Anton,sans-serif;letter-spacing:2px}.logo span{color:var(--red)}nav a{color:var(--paper);text-decoration:none;font-size:12px;font-weight:800;letter-spacing:1.5px;margin-left:26px}nav a:hover{color:var(--red)}
+.hero{min-height:670px;padding:90px 7% 70px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:30px;position:relative;overflow:hidden}
+.kicker{color:var(--red);font-size:11px;letter-spacing:4px;font-weight:800}.hero h1{font:clamp(72px,11vw,150px)/.85 Anton,sans-serif;letter-spacing:-2px;margin:25px 0}.hero h1 em{font-style:normal;color:var(--red);-webkit-text-stroke:1px var(--red)}.hero p{color:#c0c3cc;max-width:430px;line-height:1.8;font-size:15px}
+.actions{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap}.btn{display:inline-block;padding:15px 23px;text-decoration:none;font-size:11px;letter-spacing:1.5px;font-weight:800;text-transform:uppercase}.primary{background:var(--red);color:white;box-shadow:5px 5px 0 var(--blue)}.secondary{border:1px solid #ffffff55;color:white}.primary:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--blue)}
+.art{height:480px;position:relative;display:grid;place-items:center}.poster{width:min(100%,440px);height:430px;position:relative;overflow:hidden;border:1px solid #ffffff30;background:radial-gradient(circle at 50% 38%,#1e5ca0 0,#122d53 32%,#111827 70%);box-shadow:18px 18px 0 var(--red);transform:rotate(2deg)}
+.poster:before{content:"";position:absolute;inset:-30px;background:repeating-conic-gradient(from 8deg at 50% 45%,transparent 0deg 8deg,#ffffff30 8.3deg 8.7deg,transparent 9deg 18deg);opacity:.55}
+.poster:after{content:"";position:absolute;width:240px;height:240px;border:2px solid #ffffff80;border-radius:50%;top:70px;left:calc(50% - 120px);box-shadow:0 0 0 22px #ffffff0c,0 0 0 44px #ffffff0c}
+.mask{position:absolute;z-index:1;top:115px;left:calc(50% - 90px);width:180px;height:145px;background:linear-gradient(140deg,#fa4c42,#b51e35);clip-path:polygon(50% 0,95% 20%,88% 83%,50% 100%,12% 83%,5% 20%);filter:drop-shadow(8px 10px 0 #071629)}
+.eye{position:absolute;top:170px;width:47px;height:25px;background:#f5f1e9;z-index:2;border:3px solid #102033;transform:skew(-22deg)}.eye.left{left:calc(50% - 63px)}.eye.right{left:calc(50% + 17px)}
+.poster-word{position:absolute;z-index:3;bottom:26px;left:0;right:0;text-align:center;font:54px Anton,sans-serif;letter-spacing:4px;text-shadow:4px 4px 0 var(--red)}.poster-small{position:absolute;z-index:3;top:22px;left:22px;font-size:10px;letter-spacing:3px}
+.sticker{position:absolute;right:-4px;top:22px;background:var(--paper);color:var(--ink);padding:12px 17px;font:20px Anton,sans-serif;transform:rotate(8deg);z-index:4}
+.marquee{background:var(--red);color:white;padding:14px 0;overflow:hidden;white-space:nowrap;font:20px Anton,sans-serif;letter-spacing:3px}.marquee span{display:inline-block;animation:scroll 22s linear infinite}@keyframes scroll{to{transform:translateX(-50%)}}
+section{padding:90px 7%}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:38px}.section-head h2{font:clamp(42px,6vw,70px)/.9 Anton,sans-serif;margin:10px 0 0}.section-head p{color:var(--muted);max-width:300px;font-size:13px;line-height:1.7}
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.item{background:#191e29;border:1px solid #ffffff1c;padding:25px;position:relative;min-height:210px;transition:.25s}.item:hover{transform:translateY(-7px);border-color:var(--red)}.item .number{color:var(--red);font:14px Anton,sans-serif}.item h3{font:29px Anton,sans-serif;margin:28px 0 8px}.item p{font-size:12px;color:var(--muted);line-height:1.7;margin:0 0 18px}.price{font-weight:800;color:var(--red)}
+.about{background:#e9e2d8;color:var(--ink);display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}.about h2{font:clamp(48px,7vw,85px)/.9 Anton,sans-serif;margin:15px 0}.about p{line-height:1.9;color:#555b65;font-size:14px}.about-tag{font:12px Anton,sans-serif;letter-spacing:3px;color:var(--red)}.quote{border-left:5px solid var(--red);padding:25px;background:#fff8; font:28px Anton,sans-serif;line-height:1.2}
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}.visit-card{padding:32px;border:1px solid #ffffff30;background:#191e29}.visit-card h3{font:32px Anton,sans-serif;margin:0 0 20px}.visit-card p{font-size:13px;color:var(--muted);line-height:1.9}.visit-card a{color:white}.map-art{min-height:260px;display:grid;place-items:center;border:1px solid #ffffff25;background:linear-gradient(135deg,#182c46,#10131b);position:relative;overflow:hidden}.map-art:before{content:"";position:absolute;width:340px;height:340px;border:1px solid #ffffff35;border-radius:50%;box-shadow:0 0 0 35px #ffffff08,0 0 0 70px #ffffff08}.pin{z-index:1;background:var(--red);padding:14px 18px;font:23px Anton,sans-serif;transform:rotate(-4deg)}
+footer{padding:28px 7%;border-top:1px solid #ffffff20;display:flex;justify-content:space-between;gap:15px;color:#9299a7;font-size:11px;letter-spacing:1px}
+@media(max-width:760px){nav{padding:0 5%;height:68px}nav a{margin-left:12px;font-size:10px}.hero{grid-template-columns:1fr;padding:70px 7% 55px;gap:20px}.hero h1{font-size:clamp(72px,18vw,120px)}.art{height:400px}.poster{height:360px}.mask{top:90px}.eye{top:145px}.poster-word{font-size:44px}.menu-grid{grid-template-columns:1fr 1fr}.about,.visit{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:18px}}@media(max-width:460px){nav a{margin-left:8px;font-size:9px}.logo{font-size:24px}.menu-grid{grid-template-columns:1fr}.art{height:360px}.poster{height:330px}.sticker{right:0}.hero{min-height:auto}}
+</style>
+</head>
+<body>
+<nav><div class="logo">WEB<span>HEAD</span></div><div><a href="#menu">MENU</a><a href="#story">OUR VIBE</a><a href="#visit">VISIT</a></div></nav>
+<main>
+<section class="hero">
+ <div><div class="kicker">YOUR FRIENDLY NEIGHBOURHOOD CAFÉ</div><h1>GOOD<br>VIBES.<br><em>GREAT</em><br>BREWS.</h1><p>Street energy, late-night playlists and seriously good coffee. Swing by, grab a bite, and make this corner of the city yours.</p><div class="actions"><a class="btn primary" href="#menu">EXPLORE MENU ↗</a><a class="btn secondary" href="#visit">FIND US</a></div></div>
+ <div class="art"><div class="poster"><div class="poster-small">EST. 2026 / CITY BLOCK 01</div><div class="mask"></div><div class="eye left"></div><div class="eye right"></div><div class="poster-word">WEBHEAD</div></div><div class="sticker">BREW. BITE. REPEAT.</div></div>
+</section>
+<div class="marquee"><span>✳ FRESH COFFEE ✳ STREET FOOD ENERGY ✳ GOOD MUSIC ✳ NO BAD DAYS ✳ FRESH COFFEE ✳ STREET FOOD ENERGY ✳ GOOD MUSIC ✳ NO BAD DAYS ✳ </span></div>
+<section id="menu"><div class="section-head"><div><div class="kicker">THE GOOD STUFF</div><h2>FUEL YOUR<br>SPIDER SENSES.</h2></div><p>Small menu. Big flavour. Made for coffee breaks, friend meetups and spontaneous city adventures.</p></div>
+ <div class="menu-grid">
+  <article class="item"><div class="number">01 / COFFEE</div><h3>THE DARK ROAST</h3><p>Bold espresso, silky milk and a little kick to wake up your senses.</p><div class="price">₹149</div></article>
+  <article class="item"><div class="number">02 / ICED</div><h3>WEB-SLINGER COLD BREW</h3><p>Slow-steeped, chilled and smooth. Your summer sidekick.</p><div class="price">₹179</div></article>
+  <article class="item"><div class="number">03 / BITES</div><h3>NEW YORK CLUB</h3><p>Toasted sandwich stacked with flavour and served hot.</p><div class="price">₹199</div></article>
+  <article class="item"><div class="number">04 / SWEET</div><h3>RED VELVET SLICE</h3><p>A soft, rich dessert with a little main-character energy.</p><div class="price">₹169</div></article>
+  <article class="item"><div class="number">05 / SNACKS</div><h3>CRUNCH TIME FRIES</h3><p>Crispy golden fries tossed in our signature street-style seasoning.</p><div class="price">₹129</div></article>
+  <article class="item"><div class="number">06 / SPECIAL</div><h3>THE DAILY DROP</h3><p>Ask us what’s fresh today. There’s always a new surprise.</p><div class="price">₹159</div></article>
+ </div>
+</section>
+<section class="about" id="story"><div><div class="about-tag">NOT JUST A COFFEE STOP</div><h2>MADE FOR<br>THE STREETS.</h2><p>WEBHEAD is a fictional neighbourhood café concept inspired by comic-book colour, city nights and skate-street culture. Come as you are, bring your crew, and leave the ordinary outside.</p><a class="btn primary" href="#visit">PULL UP ↗</a></div><div class="quote">“EVERY CITY NEEDS A SPOT WHERE THE VIBE JUST CLICKS.”</div></section>
+<section id="visit"><div class="section-head"><div><div class="kicker">YOUR NEXT HANGOUT</div><h2>MEET YOU<br>ON THE BLOCK.</h2></div><p>Replace the sample details with your café’s real address, timings and contact information.</p></div><div class="visit"><div class="visit-card"><h3>DROP BY.</h3><p>📍 Your café address goes here<br>🕒 Mon–Sun · 10:00 AM – 10:00 PM<br>☎ +91 00000 00000<br>✉ hello@webheadcafe.com</p><a class="btn primary" href="https://instagram.com/" target="_blank" rel="noreferrer">FOLLOW THE VIBE ↗</a></div><div class="map-art"><div class="pin">YOU ARE HERE ↗</div></div></div></section>
+</main>
+<footer><span>© 2026 WEBHEAD CAFÉ CONCEPT</span><span>WITH GREAT COFFEE COMES GREAT RESPONSIBILITY.</span></footer>
+</body></html>
